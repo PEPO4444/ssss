@@ -1,0 +1,27 @@
+import discord
+from discord.ext import commands
+
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+informacion = {
+    "plastico": "Sabias que las bolsas de plastico duran 50-500 años en descomponerse.",
+    "cohetes": "Cuando se lanzan cohetes de alta tecnología, se liberan enormes cantidades de contaminantes a la atmósfera.",
+}
+
+@bot.event
+async def on_ready():
+    print(f'Conectado como {bot.user}')
+
+@bot.command()
+async def info(ctx, tema):
+    tema = tema.lower()
+    
+    if tema in informacion:
+        await ctx.send(informacion[tema])
+    else:
+        await ctx.send("Lo siento, no tengo información sobre ese tema.")
+
+bot.run("juan_de_dios")
